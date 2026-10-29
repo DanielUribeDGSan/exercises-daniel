@@ -1008,6 +1008,232 @@ summary:focus-visible {
   font-size: 0.75rem;
   margin-top: 5px;
 }
+.profile-page > section:not(:last-child) {
+  padding-bottom: 30px;
+}
+.nutrition {
+  border-top: 1px solid var(--line);
+}
+.nutrition h2 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin: 14px 0;
+}
+.nutrition h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  margin: 46px 0 16px;
+}
+.nutrition h3 svg {
+  width: 20px;
+  color: var(--lime);
+}
+.nutrition-targets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 30px;
+}
+.nutrition-targets div,
+.treat-list div {
+  padding: 16px;
+  background: #181818;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nutrition-targets strong {
+  font-size: 1.05rem;
+  color: var(--lime);
+}
+.nutrition-targets span,
+.treat-list span {
+  color: #888;
+  font-size: 0.75rem;
+}
+.nutrition-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  background: #181818;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.nutrition-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.nutrition-tabs button.active {
+  background: var(--lime);
+  color: #0b0b0b;
+}
+.nutrition-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.meal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.meal-list > li {
+  padding: 20px;
+  background: #181818;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.meal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.meal-head small {
+  color: var(--lime);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.meal-list ul,
+.recipe-body ul,
+.recipe-body ol,
+.nutrition-columns ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #ccc;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.meal-macros {
+  margin-top: auto;
+  color: #888;
+  font-size: 0.75rem;
+}
+.meal-total {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.meal-total strong {
+  color: var(--lime);
+}
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.recipe-list details {
+  background: #181818;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.recipe-list summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+}
+.recipe-list summary::-webkit-details-marker {
+  display: none;
+}
+.recipe-list summary > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.recipe-list summary small {
+  color: #888;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.recipe-list summary svg {
+  flex-shrink: 0;
+  width: 18px;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.recipe-list details[open] summary svg {
+  transform: rotate(180deg);
+}
+.recipe-body {
+  padding: 0 20px 20px;
+}
+.recipe-body h4 {
+  margin: 8px 0;
+  font-size: 0.8rem;
+  color: var(--lime);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.treat-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.treat-list small {
+  color: #ccc;
+  font-size: 0.8rem;
+}
+.nutrition-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 30px;
+}
+.nutrition-columns article {
+  padding: 4px 22px 22px;
+  background: #181818;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.nutrition-columns h3 {
+  margin: 20px 0 12px;
+}
+@media (max-width: 900px) {
+  .nutrition-targets {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .treat-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .nutrition-targets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .meal-list,
+  .nutrition-columns {
+    grid-template-columns: 1fr;
+  }
+  .treat-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nutrition-tabs {
+    display: flex;
+  }
+  .nutrition-tabs button {
+    flex: 1;
+  }
+}
 .secondary-button {
   background: #222;
   border: 1px solid #3a3a3a;

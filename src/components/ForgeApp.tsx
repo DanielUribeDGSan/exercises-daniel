@@ -32,6 +32,7 @@ import {
   type TrainingPlan,
   type Workout,
 } from '../data/workouts';
+import { nutritionPlans, type NutritionPlan } from '../data/nutrition';
 
 type View = 'home' | 'workout' | 'player' | 'profile';
 type Progress = Record<string, boolean>;
@@ -275,10 +276,13 @@ function InstallAppButton() {
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(display-mode: standalone)').matches || (window.navigator as any).standalone === true) {
+    if (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as any).standalone === true
+    ) {
       setIsStandalone(true);
     }
-    
+
     const userAgent = window.navigator.userAgent.toLowerCase();
     setIsIOS(/iphone|ipad|ipod/.test(userAgent));
 
@@ -302,12 +306,32 @@ function InstallAppButton() {
         setDeferredPrompt(null);
       }
     } else if (isIOS) {
-      alert('Para instalar la app en iPhone:\n\n1. Toca el ícono de Compartir (cuadrado con flecha hacia arriba) en la barra inferior de Safari.\n2. Selecciona "Agregar a inicio" (o "Add to Home Screen").');
+      alert(
+        'Para instalar la app en iPhone:\n\n1. Toca el ícono de Compartir (cuadrado con flecha hacia arriba) en la barra inferior de Safari.\n2. Selecciona "Agregar a inicio" (o "Add to Home Screen").',
+      );
     }
   };
 
   return (
-    <button onClick={handleInstall} style={{ marginBottom: '1rem', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'rgba(255,255,255,0.1)', color: 'white', border: '1px solid rgba(255,255,255,0.2)', padding: '1rem', borderRadius: '100px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer' }}>
+    <button
+      onClick={handleInstall}
+      style={{
+        marginBottom: '1rem',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '8px',
+        background: 'rgba(255,255,255,0.1)',
+        color: 'white',
+        border: '1px solid rgba(255,255,255,0.2)',
+        padding: '1rem',
+        borderRadius: '100px',
+        fontWeight: 'bold',
+        fontSize: '1rem',
+        cursor: 'pointer',
+      }}
+    >
       <Download size={20} /> Descargar la App
     </button>
   );
@@ -937,6 +961,7 @@ function Profile({
   completed: number;
   onReset: () => void;
 }) {
+  const nutrition = nutritionPlans[plan.slug];
   return (
     <main className="profile-page">
       <Header plan={plan} />
@@ -955,10 +980,8 @@ function Profile({
           </article>
           <article>
             <Dumbbell />
-            <strong>{plan.slug === 'adilene-salas' ? '2 × 10 kg' : '65–68 kg'}</strong>
-            <span>
-              {plan.slug === 'adilene-salas' ? 'Equipo disponible' : 'Peso de referencia'}
-            </span>
+            <strong>{plan.slug === 'adilene-salas' ? '2 × 10 kg' : '66.5 kg'}</strong>
+            <span>{plan.slug === 'adilene-salas' ? 'Equipo disponible' : 'Peso actual'}</span>
           </article>
           <article>
             <Activity />
@@ -975,7 +998,147 @@ function Profile({
           <RotateCcw /> Reiniciar semana
         </button>
       </section>
+      {nutrition && <NutritionSection nutrition={nutrition} />}
     </main>
+  );
+}
+
+function NutritionSection({ nutrition }: { nutrition: NutritionPlan }) {
+  const [dayId, setDayId] = useState(nutrition.days.at(0)?.id);
+  const day = nutrition.days.find((item) => item.id === dayId) ?? nutrition.days.at(0);
+  const dayProtein = day?.meals.reduce((total, meal) => total + meal.protein, 0) ?? 0;
+  const dayCalories = day?.meals.reduce((total, meal) => total + meal.calories, 0) ?? 0;
+
+  return (
+    <section className="nutrition">
+      <span className="kicker">ALIMENTACIÓN</span>
+      <h2>{nutrition.deadline}</h2>
+      <p className="nutrition-summary">{nutrition.summary}</p>
+
+      <div className="nutrition-targets">
+        {nutrition.targets.map((target) => (
+          <div key={target.label}>
+            <strong>{target.value}</strong>
+            <span>{target.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <h3>
+        <Salad /> Tu día
+      </h3>
+      <div className="nutrition-tabs" role="tablist">
+        {nutrition.days.map((item) => (
+          <button
+            key={item.id}
+            role="tab"
+            aria-selected={item.id === day?.id}
+            className={item.id === day?.id ? 'active' : ''}
+            onClick={() => setDayId(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      {day && (
+        <>
+          <p className="nutrition-note">{day.note}</p>
+          <ol className="meal-list">
+            {day.meals.map((meal) => (
+              <li key={meal.name}>
+                <div className="meal-head">
+                  <small>{meal.time}</small>
+                  <strong>{meal.name}</strong>
+                </div>
+                <ul>
+                  {meal.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <span className="meal-macros">
+                  ~{meal.protein} g proteína · ~{meal.calories} kcal
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="meal-total">
+            Total aprox.: <strong>{dayProtein} g de proteína</strong> · {dayCalories} kcal + tu
+            antojo del día
+          </p>
+        </>
+      )}
+
+      <h3>
+        <Flame /> Recetas
+      </h3>
+      <div className="recipe-list">
+        {nutrition.recipes.map((recipe) => (
+          <details key={recipe.name}>
+            <summary>
+              <span>
+                <strong>{recipe.name}</strong>
+                <small>
+                  ~{recipe.protein} g proteína · ~{recipe.calories} kcal · en lugar de:{' '}
+                  {recipe.replaces}
+                </small>
+              </span>
+              <ChevronDown />
+            </summary>
+            <div className="recipe-body">
+              <h4>Ingredientes</h4>
+              <ul>
+                {recipe.ingredients.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <h4>Preparación</h4>
+              <ol>
+                {recipe.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <h3>
+        <Target /> Antojos permitidos
+      </h3>
+      <p className="nutrition-note">{nutrition.treatRule}</p>
+      <div className="treat-list">
+        {nutrition.treats.map((treat) => (
+          <div key={treat.name}>
+            <strong>{treat.name}</strong>
+            <span>{treat.calories}</span>
+            <small>{treat.rule}</small>
+          </div>
+        ))}
+      </div>
+
+      <div className="nutrition-columns">
+        <article>
+          <h3>
+            <Activity /> Seguimiento
+          </h3>
+          <ul>
+            {nutrition.tracking.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+        <article>
+          <h3>
+            <CircleCheck /> Última semana
+          </h3>
+          <ul>
+            {nutrition.finalWeek.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
   );
 }
 
