@@ -1,5 +1,5 @@
 // Forge App Service Worker
-const CACHE_NAME = 'forge-app-v1';
+const CACHE_NAME = 'forge-app-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -11,20 +11,21 @@ const STATIC_ASSETS = [
   '/icon-192x192.png',
   '/icon-384x384.png',
   '/icon-512x512.png',
-  '/icon.svg'
+  '/icon.svg',
 ];
 
 // Install event - cache static assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    caches
+      .open(CACHE_NAME)
       .then((cache) => {
         console.log('Caching static assets');
         return cache.addAll(STATIC_ASSETS);
       })
       .catch((error) => {
         console.log('Cache failed:', error);
-      })
+      }),
   );
   // Skip waiting to activate immediately
   self.skipWaiting();
@@ -40,37 +41,47 @@ self.addEventListener('activate', (event) => {
             console.log('Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
-        })
+        }),
       );
-    })
+    }),
   );
   // Take control immediately
   self.clients.claim();
 });
 
-// Fetch event - serve from cache or network
+// Media and icons never change under the same name, so serve them from cache first
+const isImmutableAsset = (url) =>
+  url.pathname.startsWith('/media/') || /^\/icon[-.]/.test(url.pathname);
+
+const cacheResponse = (request, response) => {
+  if (response.status === 200) {
+    const responseClone = response.clone();
+    caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+  }
+  return response;
+};
+
+// Fetch event - network first so pages and code updates show up, cache as offline fallback
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  if (isImmutableAsset(url)) {
+    event.respondWith(
+      caches
+        .match(event.request)
+        .then(
+          (cached) =>
+            cached ??
+            fetch(event.request).then((response) => cacheResponse(event.request, response)),
+        ),
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      // Return cached version or fetch from network
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(event.request)
-        .then((response) => {
-          // Cache successful responses
-          if (response.status === 200) {
-            const responseClone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          // Return offline fallback if available
-          console.log('Fetch failed, serving offline');
-        });
-    })
+    fetch(event.request)
+      .then((response) => cacheResponse(event.request, response))
+      .catch(() => caches.match(event.request)),
   );
 });
