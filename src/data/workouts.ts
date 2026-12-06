@@ -884,7 +884,7 @@ export const workouts: readonly Workout[] = [
     duration: 50,
     calories: 330,
     intensity: 'Moderado',
-    exerciseIds: ['0314', '0293', '0334', '0283', '0294', '2188', '0857'],
+    exerciseIds: ['0314', '0293', '0334', '0283', '0294', '2188', 'db-seated-knee-tuck'],
   },
 ] as const;
 
