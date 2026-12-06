@@ -1,5 +1,5 @@
 // Forge App Service Worker
-const CACHE_NAME = 'forge-app-v2';
+const CACHE_NAME = 'forge-app-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
