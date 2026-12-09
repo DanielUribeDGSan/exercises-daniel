@@ -654,7 +654,12 @@ function Player({
   const [sheetCollapsed, setSheetCollapsed] = useState(false);
   const [repeatCounts, setRepeatCounts] = useState<Record<number, number>>({});
   const repeatCount = repeatCounts[index] ?? 0;
+  const restCountedRef = useRef(false);
+  useEffect(() => {
+    restCountedRef.current = false;
+  }, [index]);
   const countRepeat = () => {
+    restCountedRef.current = true;
     setRepeatCounts((counts) => ({ ...counts, [index]: (counts[index] ?? 0) + 1 }));
   };
   const endTimeRef = useRef<number | null>(null);
@@ -676,6 +681,7 @@ function Player({
       }
       if (remaining === 0) {
         endTimeRef.current = null;
+        restCountedRef.current = false;
         setPlaying(false);
         playBeep();
       }
@@ -781,14 +787,14 @@ function Player({
                 <strong>{formattedTime}</strong>
                 <span>{seconds === 0 ? 'SERIE LISTA' : 'RESTANTES'}</span>
                 <em className="repeat-count" aria-live="polite">
-                  {repeatCount === 0 ? 'SIN REPETIR' : `REPETIDO ${String(repeatCount)}×`}
+                  {repeatCount === 0 ? 'SIN DESCANSOS' : `DESCANSO ${String(repeatCount)}`}
                 </em>
               </div>
             </div>
             <button
               className="reset-timer"
               onClick={() => {
-                if (seconds < duration) countRepeat();
+                restCountedRef.current = false;
                 setSeconds(duration);
                 setPlaying(false);
               }}
@@ -811,6 +817,7 @@ function Player({
                   setSeconds(duration);
                   setPlaying(true);
                 } else {
+                  if (!playing && !restCountedRef.current) countRepeat();
                   setPlaying((value) => !value);
                 }
               }}
