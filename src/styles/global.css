@@ -855,6 +855,19 @@ summary:focus-visible {
   letter-spacing: 0.13em;
   font-weight: 800;
 }
+.repeat-count {
+  display: block;
+  align-self: center;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #202500;
+  color: var(--lime);
+  font-style: normal;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
 .timer-workspace {
   display: grid;
   grid-template-columns: 68px 230px 68px;

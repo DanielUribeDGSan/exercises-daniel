@@ -652,6 +652,11 @@ function Player({
   const [seconds, setSeconds] = useState(exercise.seconds);
   const [playing, setPlaying] = useState(false);
   const [sheetCollapsed, setSheetCollapsed] = useState(false);
+  const [repeatCounts, setRepeatCounts] = useState<Record<number, number>>({});
+  const repeatCount = repeatCounts[index] ?? 0;
+  const countRepeat = () => {
+    setRepeatCounts((counts) => ({ ...counts, [index]: (counts[index] ?? 0) + 1 }));
+  };
   const endTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -775,11 +780,15 @@ function Player({
               <div>
                 <strong>{formattedTime}</strong>
                 <span>{seconds === 0 ? 'SERIE LISTA' : 'RESTANTES'}</span>
+                <em className="repeat-count" aria-live="polite">
+                  {repeatCount === 0 ? 'SIN REPETIR' : `REPETIDO ${String(repeatCount)}×`}
+                </em>
               </div>
             </div>
             <button
               className="reset-timer"
               onClick={() => {
+                if (seconds < duration) countRepeat();
                 setSeconds(duration);
                 setPlaying(false);
               }}
@@ -798,6 +807,7 @@ function Player({
               onClick={() => {
                 initAudio();
                 if (seconds === 0) {
+                  countRepeat();
                   setSeconds(duration);
                   setPlaying(true);
                 } else {
