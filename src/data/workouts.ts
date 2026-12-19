@@ -842,8 +842,8 @@ export const exercises: readonly Exercise[] = [
     sets: 1,
     reps: '15–20 min',
     seconds: 60,
-    image: '/media/cardio-treadmill.svg',
-    gif: '/media/cardio-treadmill.svg',
+    image: '/media/3666-rjiM4L3.jpg',
+    gif: '/media/3666-rjiM4L3.gif',
     instructions: [
       'Caminadora: inclinación 8–12 % a paso rápido, o trote suave si te sientes bien.',
       'Si hay escaladora, súbela a un ritmo que te deje hablar con frases cortas.',
