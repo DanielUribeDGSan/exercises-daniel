@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="Caminadora inclinada">
+  <rect width="360" height="360" fill="#ffffff"/>
+  <!-- treadmill -->
+  <g stroke="#8a8f98" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M60 290 L300 250"/>
+    <path d="M60 306 L300 266"/>
+    <path d="M300 250 L300 120"/>
+    <path d="M300 120 L262 120"/>
+  </g>
+  <rect x="268" y="96" width="44" height="26" rx="6" fill="#8a8f98"/>
+  <!-- runner -->
+  <g stroke="#c8ccd2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M168 146 L150 210"/>
+    <path d="M150 210 L184 238 L176 270"/>
+    <path d="M150 210 L120 236 L96 252"/>
+    <path d="M166 158 L196 180 L222 164"/>
+    <path d="M166 158 L142 182 L126 170"/>
+  </g>
+  <g stroke="#d9534f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M150 210 L184 238"/>
+    <path d="M150 210 L120 236"/>
+  </g>
+  <circle cx="176" cy="118" r="20" fill="#c8ccd2"/>
+</svg>

@@ -833,6 +833,23 @@ export const exercises: readonly Exercise[] = [
       'Baja lento hasta estirar la pantorrilla.',
     ],
   },
+  {
+    id: 'cardio-incline',
+    name: 'incline treadmill walk or stair climber',
+    shortName: 'Caminadora o escaladora',
+    equipment: 'Caminadora o escaladora',
+    target: 'Cardio y quema de grasa',
+    sets: 1,
+    reps: '15–20 min',
+    seconds: 60,
+    image: '/media/cardio-treadmill.svg',
+    gif: '/media/cardio-treadmill.svg',
+    instructions: [
+      'Caminadora: inclinación 8–12 % a paso rápido, o trote suave si te sientes bien.',
+      'Si hay escaladora, súbela a un ritmo que te deje hablar con frases cortas.',
+      'Últimos 5 min: alterna 30 s fuerte y 60 s suave; no te sostengas de los barandales.',
+    ],
+  },
 ] as const;
 
 export const workouts: readonly Workout[] = [
@@ -840,11 +857,11 @@ export const workouts: readonly Workout[] = [
     id: 'playa-1',
     day: 'Playa 1',
     title: 'Abdomen & brazos',
-    focus: 'Bíceps, tríceps y core con quema final',
+    focus: 'Bíceps, tríceps, core y cardio final',
     duration: 45,
     calories: 330,
     intensity: 'Intenso',
-    exerciseIds: ['0294', 'hammer-curl', '2188', '0283', 'db-reverse-crunch', 'db-russian-twist', '0630'],
+    exerciseIds: ['0294', 'hammer-curl', '2188', '0283', 'db-reverse-crunch', 'db-russian-twist', 'cardio-incline'],
   },
   {
     id: 'playa-2',
@@ -854,7 +871,7 @@ export const workouts: readonly Workout[] = [
     duration: 45,
     calories: 330,
     intensity: 'Intenso',
-    exerciseIds: ['0318', '0294', '2188', '0283', 'db-leg-raise', 'db-side-plank', '0630'],
+    exerciseIds: ['0318', '0294', '2188', '0283', 'db-leg-raise', 'db-side-plank', 'cardio-incline'],
   },
   {
     id: 'lunes',
