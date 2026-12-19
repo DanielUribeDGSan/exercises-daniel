@@ -837,6 +837,26 @@ export const exercises: readonly Exercise[] = [
 
 export const workouts: readonly Workout[] = [
   {
+    id: 'playa-1',
+    day: 'Playa 1',
+    title: 'Abdomen & brazos',
+    focus: 'Bíceps, tríceps y core con quema final',
+    duration: 45,
+    calories: 330,
+    intensity: 'Intenso',
+    exerciseIds: ['0294', 'hammer-curl', '2188', '0283', 'db-reverse-crunch', 'db-russian-twist', '0630'],
+  },
+  {
+    id: 'playa-2',
+    day: 'Playa 2',
+    title: 'Brazos & core',
+    focus: 'Bíceps, tríceps, abdomen bajo y oblicuos',
+    duration: 45,
+    calories: 330,
+    intensity: 'Intenso',
+    exerciseIds: ['0318', '0294', '2188', '0283', 'db-leg-raise', 'db-side-plank', '0630'],
+  },
+  {
     id: 'lunes',
     day: 'Lunes',
     title: 'Pecho & tríceps',
